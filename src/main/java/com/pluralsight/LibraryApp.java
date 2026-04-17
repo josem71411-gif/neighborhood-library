@@ -22,6 +22,13 @@ public class LibraryApp {
     public boolean isCheckedOut() {return isCheckedOut; }
     public String getCheckedOutTo() {return checkedOutTo; }
 
-
-
+    //Methods
+    public void checkOut(String name) {
+        this.isCheckedOut = true;
+        this.checkedOutTo = name;
+    }
+    public void checkIn() {
+        this.isCheckedOut = false;
+        this.checkedOutTo = "";
+    }
 }
