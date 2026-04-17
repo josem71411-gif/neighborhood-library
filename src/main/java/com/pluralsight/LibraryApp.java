@@ -15,8 +15,12 @@ public class LibraryApp {
         this.isCheckedOut = false;
         this.checkedOutTo = "";
     }
-
-
+    //Getters
+    public int getId() {return id; }
+    public String getIsbn() {return isbn; }
+    public String getTitle() {return title; }
+    public boolean isCheckedOut() {return isCheckedOut; }
+    public String getCheckedOutTo() {return checkedOutTo; }
 
 
 
