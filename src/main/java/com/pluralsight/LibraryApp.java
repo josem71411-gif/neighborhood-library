@@ -87,5 +87,16 @@ public class LibraryApp {
             checkInBook(books, scanner);
         }
     }
+public static void checkInBook(Book[]books, Scanner scanner) {
+        System.out.print("Enter book ID to check in: ");
+        int id = scanner.nextInt();
+        scanner.nextLine();
 
+        for (Book book : books) {
+            if (book.getId()==id) {
+                book.checkIn();
+                System.out.println("Book checked in");
+            }
+        }
+    }
 }
