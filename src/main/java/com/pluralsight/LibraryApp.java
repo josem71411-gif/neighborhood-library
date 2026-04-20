@@ -64,18 +64,28 @@ public class LibraryApp {
             System.out.print("Enter your name: ");
             String name = scanner.nextLine();
 
+            boolean found = false;
+
             for (Book book : books) {
                 if (book.getId()==id){
-                    book.checkOut(name);
-                    System.out.println("Book Checked out.");
+                    if(!book.isCheckedOut()) {
+                        book.checkOut(name);
+                        System.out.println("Book Checked out.");
+                    } else {
+                        System.out.println("That book is already checked out.");
+                    }
+                    found = true;
                 }
+            }
+            if(!found) {
+                System.out.println("Invalid book ID.");
             }
         }
     }
     public static void showCheckedOutBooks(Book[] books, Scanner scanner) {
         for (Book book : books) {
             if (book.isCheckedOut()){
-                System.out.println(book.getId() + " | " + book.getTitle() + " | " + book.getCheckedOutTo());
+                System.out.println(book.getId() + " | " + book.getIsbn() + " | " + book.getTitle() + " | " + book.getCheckedOutTo());
             }
         }
         System.out.println("C - Check in a book");
