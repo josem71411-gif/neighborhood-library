@@ -1,6 +1,6 @@
 package com.pluralsight;
 
-public class book {
+public class Book {
     private int id;
     private String isbn;
     private String title;

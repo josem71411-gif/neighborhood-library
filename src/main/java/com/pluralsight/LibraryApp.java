@@ -1,4 +1,54 @@
 package com.pluralsight;
 
+import java.util.Scanner;
+
 public class LibraryApp {
+    public static void main(String[]args){
+        Book[] books = new Book[20];
+
+        books[0] = new Book(1,"111","Harry Potter and the Goblet of Fire");
+        books[1] = new Book(2, "222", "To Kill a Mochingbird");
+        books[2] = new Book(3, "333", "The Hunger Games");
+        books[3] = new Book(4, "444", "The Alchemist");
+        books[4] = new Book(5, "555", "The Fault in Our Stars");
+        books[5] = new Book(6, "666", "The Da Vinci Code");
+        books[6] = new Book(7, "777", "Atomic Habits");
+        books[7] = new Book(8, "888", "Monsters");
+        books[8] = new Book(9, "999", "The Perks Of Being A Wallflower");
+        books[9] = new Book(10, "1010", "Animal Farm");
+        books[10] = new Book(11, "1111", "A Little Life");
+        books[11] = new Book(12, "1212","Bad Feminist");
+        books[12] = new Book(13, "1313", "The Book Thief");
+        books[13] = new Book(14, "1414", "A Little Life");
+        books[14] = new Book(15, "1515", "1984");
+        books[15] = new Book(16, "1616", "Looking for Alaska");
+        books[16] = new Book(17, "1717", "Lord of the Flies");
+        books[17] = new Book(18, "1818", "The Twilight Saga, #1");
+        books[18] = new Book(19,"1919", "I'm Glad My Mom Died");
+        books[19] = new Book(20, "2020", "The Handmaid's Tale");
+
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n== Neighborhood Library===");
+            System.out.println("1. Show Books Available");
+            System.out.println("2. Show Checked Out Books");
+            System.out.println("3.Exit");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1: showAvailableBooks(books, scanner);
+                    break;
+                case 2:
+                    showCheckedOutBooks(books, scanner);
+                    break;
+                case 3:
+                    running = false;
+                    break;
+            }
+        }
+    }
 }
