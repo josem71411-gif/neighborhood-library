@@ -51,4 +51,26 @@ public class LibraryApp {
             }
         }
     }
+    public static void showAvailableBooks(Book[] books, Scanner scanner) {
+        for (Book book : books) {
+            if (!book.isCheckedOut()) {
+                System.out.println(book.getId() + " | " + book.getIsbn() + " | " + book.getTitle());
+            }
+        }
+        System.out.println("Enter book ID to check out or 0 to exit:");
+        int id = scanner.nextInt();
+        scanner.nextLine();
+        if (id !=0) {
+            System.out.print("Enter your name: ");
+            String name = scanner.nextLine();
+
+            for (Book book : books) {
+                if (book.getId()==id){
+                    book.checkOut(name);
+                    System.out.println("Book Checked out.");
+                }
+            }
+        }
+    }
+    public static void showCheckedOutBooks()
 }
