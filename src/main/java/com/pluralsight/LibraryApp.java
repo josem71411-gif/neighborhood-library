@@ -72,5 +72,20 @@ public class LibraryApp {
             }
         }
     }
-    public static void showCheckedOutBooks()
+    public static void showCheckedOutBooks(Book[] books, Scanner scanner) {
+        for (Book book : books) {
+            if (book.isCheckedOut()){
+                System.out.println(book.getId() + " | " + book.getTitle() + " | " + book.getCheckedOutTo());
+            }
+        }
+        System.out.println("C - Check in a book");
+        System.out.println("E - Exit");
+
+        String input = scanner.nextLine();
+
+        if (input.equalsIgnoreCase("c")) {
+            checkInBook(books, scanner);
+        }
+    }
+
 }
