@@ -7,7 +7,7 @@ public class LibraryApp {
         Book[] books = new Book[20];
 
         books[0] = new Book(1,"111","Harry Potter and the Goblet of Fire");
-        books[1] = new Book(2, "222", "To Kill a Mochingbird");
+        books[1] = new Book(2, "222", "To Kill a Mockingbird");
         books[2] = new Book(3, "333", "The Hunger Games");
         books[3] = new Book(4, "444", "The Alchemist");
         books[4] = new Book(5, "555", "The Fault in Our Stars");
@@ -31,10 +31,10 @@ public class LibraryApp {
         boolean running = true;
 
         while (running) {
-            System.out.println("\n== Neighborhood Library===");
+            System.out.println("\n===Neighborhood Library===");
             System.out.println("1. Show Books Available");
             System.out.println("2. Show Checked Out Books");
-            System.out.println("3.Exit");
+            System.out.println("3. Exit");
 
             int choice = scanner.nextInt();
             scanner.nextLine();
@@ -52,6 +52,7 @@ public class LibraryApp {
         }
     }
     public static void showAvailableBooks(Book[] books, Scanner scanner) {
+        System.out.println("\n --- Available Books --- ");
         for (Book book : books) {
             if (!book.isCheckedOut()) {
                 System.out.println(book.getId() + " | " + book.getIsbn() + " | " + book.getTitle());
@@ -63,6 +64,11 @@ public class LibraryApp {
         if (id !=0) {
             System.out.print("Enter your name: ");
             String name = scanner.nextLine();
+
+            if(name.trim().isEmpty()) {
+                System.out.println("Name cannot be empty.");
+                return;
+            }
 
             boolean found = false;
 
@@ -83,13 +89,14 @@ public class LibraryApp {
         }
     }
     public static void showCheckedOutBooks(Book[] books, Scanner scanner) {
+        System.out.println("\n --- Checked out books --- ");
         for (Book book : books) {
             if (book.isCheckedOut()){
                 System.out.println(book.getId() + " | " + book.getIsbn() + " | " + book.getTitle() + " | " + book.getCheckedOutTo());
             }
         }
         System.out.println("C - Check in a book");
-        System.out.println("E - Exit");
+        System.out.println("X - Exit");
 
         String input = scanner.nextLine();
 
@@ -98,15 +105,25 @@ public class LibraryApp {
         }
     }
 public static void checkInBook(Book[]books, Scanner scanner) {
-        System.out.print("Enter book ID to check in: ");
-        int id = scanner.nextInt();
-        scanner.nextLine();
+    System.out.print("Enter book ID to check in: ");
+    int id = scanner.nextInt();
+    scanner.nextLine();
 
-        for (Book book : books) {
-            if (book.getId()==id) {
+    boolean found = false;
+
+    for (Book book : books) {
+        if (book.getId() == id) {
+            if (book.isCheckedOut()) {
                 book.checkIn();
                 System.out.println("Book checked in");
+            } else {
+                System.out.println("That book is already available");
             }
+            found = true;
+        }
+    }
+            if (!found) {
+                System.out.println("Invalid book ID.");
         }
     }
 }
